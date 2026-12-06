@@ -1,0 +1,25 @@
+#!/bin/sh
+
+BUILD=./build
+
+# rm -rf $BUILD
+
+if [ ! -d $BUILD ] ; then
+    cmake -B $BUILD .
+fi
+
+while inotifywait -q -r --event modify --timeout 60 . ; do
+    clear
+
+    cmake --build $BUILD --parallel=2
+    rc=$?
+
+    date
+
+    if [ $rc -ne 0 ] ; then
+	set-title govee: ERROR
+    else
+	set-title govee: Success
+    fi
+
+    done
