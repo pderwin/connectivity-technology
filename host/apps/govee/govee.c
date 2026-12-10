@@ -12,10 +12,6 @@
 //#include <errno.h>
 //#include "camera.h"
 // #include "message.h"
-//#include "mqtt.h"
-
-#define ARRAY_SIZE(a) (sizeof(a) / sizeof(a[0]))
-
 
 int main(int argc, char *argv[])
 {
