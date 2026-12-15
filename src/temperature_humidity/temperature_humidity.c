@@ -46,7 +46,9 @@ static void temperature_humidity_thread (void *p1, void *p2, void *p3)
 #if 1
    {
       uint32_t
-	 rc;
+	 rc,
+	 temp_c,
+	 temp_f;
 
       while(1) {
 
@@ -58,8 +60,12 @@ static void temperature_humidity_thread (void *p1, void *p2, void *p3)
 	 sensor_channel_get(th_device, SENSOR_CHAN_AMBIENT_TEMP, &temperature_value);
 	 sensor_channel_get(th_device, SENSOR_CHAN_HUMIDITY,     &humidity_value);
 
-	 printk("T: %d %d H: %d %d \n",
-		temperature_value.val1, // whole number
+	 temp_c = temperature_value.val1;
+	 temp_f = ((temp_c * 9) / 5 ) + 32;
+
+	 printk("T: %d F, %d C %d H: %d %d \n",
+		temp_f,
+		temp_c, // whole number
 		temperature_value.val2, // fraction
 
 		humidity_value.val1,
