@@ -32,11 +32,11 @@ int ct_main(void)
 
    driveway_sensor_init();
 
-   return 0;
-
    led_init();
 
    buttons_init();
+
+   return 0;
 
 #if CONFIG_BT
    bluetooth_init();
